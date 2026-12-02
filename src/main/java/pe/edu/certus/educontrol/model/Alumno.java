@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "alumnos")
 public class Alumno {
+	
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,6 +20,8 @@ public class Alumno {
 
     @Column(nullable = false)
     private String apellidos;
+    
+
 
     // Getters y Setters
     public Long getId() { return id; }
