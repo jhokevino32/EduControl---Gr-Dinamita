@@ -30,9 +30,7 @@ public class ViewController {
         this.asistenciaRepository = asistenciaRepository;
     }
 
-    // ==========================================
-    // VISTAS PRINCIPALES
-    // ==========================================
+   
     @GetMapping("/login")
     public String mostrarLogin() {
         return "login";

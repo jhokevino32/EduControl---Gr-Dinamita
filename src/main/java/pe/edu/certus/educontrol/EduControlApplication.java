@@ -18,10 +18,7 @@ public class EduControlApplication {
         SpringApplication.run(EduControlApplication.class, args);
     }
 
-    // ==========================================
-    // CONFIGURACIÓN DE IDIOMAS (i18n)
-    // ==========================================
-    
+   
     @Bean
     public LocaleResolver localeResolver() {
         SessionLocaleResolver slr = new SessionLocaleResolver();
