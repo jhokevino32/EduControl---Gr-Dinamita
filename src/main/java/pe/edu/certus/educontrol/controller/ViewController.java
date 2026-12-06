@@ -196,4 +196,21 @@ public class ViewController {
         }
         return "redirect:/asistencias";
     }
+    
+    // MÉTODO PARA CAMBIAR EL IDIOMA
+    @GetMapping("/locale")
+    public String cambiarIdioma(@RequestParam("lang") String lang,
+                                jakarta.servlet.http.HttpServletRequest request,
+                                jakarta.servlet.http.HttpServletResponse response) {
+        
+        org.springframework.web.servlet.LocaleResolver localeResolver = 
+            org.springframework.web.servlet.support.RequestContextUtils.getLocaleResolver(request);
+        
+        if (localeResolver != null) {
+            localeResolver.setLocale(request, response, new java.util.Locale(lang));
+        }
+        
+        String referer = request.getHeader("Referer");
+        return "redirect:" + (referer != null ? referer : "/panel");
+    }
 }

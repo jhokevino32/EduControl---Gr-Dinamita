@@ -18,15 +18,11 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+            .csrf(csrf -> csrf.disable()) // <--- ESTO ES LO NUEVO
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/css/**", "/js/**", "/images/**").permitAll()
-                
-                // Solo el ADMIN gestiona Alumnos y Cursos
+            	.requestMatchers("/css/**", "/js/**", "/images/**", "/locale").permitAll()
                 .requestMatchers("/alumnos/**", "/cursos/**").hasRole("ADMIN")
-                
-                // ADMIN y DOCENTE pueden acceder a Asistencias
                 .requestMatchers("/asistencias/**").hasAnyRole("ADMIN", "DOCENTE")
-                
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
@@ -35,19 +31,17 @@ public class SecurityConfig {
                 .permitAll()
             )
             .logout(logout -> logout
-                    .logoutRequestMatcher(new org.springframework.security.web.util.matcher.AntPathRequestMatcher("/logout", "GET")) // Permitir cierre por GET
-                    .logoutSuccessUrl("/login") // Redirigir al login
-                    .invalidateHttpSession(true)
-                    .deleteCookies("JSESSIONID")
-                    .permitAll()
-                );
-           
+                .logoutUrl("/logout")
+                .logoutSuccessUrl("/login")
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")
+                .permitAll()
+            );
         return http.build();
     }
 
     @Bean
     public InMemoryUserDetailsManager userDetailsService() {
-        // Usuarios de prueba
         UserDetails admin = User.withUsername("admin")
                 .password(passwordEncoder().encode("admin123"))
                 .roles("ADMIN").build();

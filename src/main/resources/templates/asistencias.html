@@ -2,14 +2,12 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>EduControl - Asistencias</title>
+    <title th:text="#{asistencias.titulo}">EduControl - Asistencias</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <style>
         body { background-color: #f4f7f6; font-family: 'Montserrat', sans-serif; }
-        .navbar-custom { background-color: #0a1930; padding: 15px 0; }
-        .navbar-brand { font-weight: 800; color: white !important; }
         .table-container { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
         .table thead { background-color: #0a1930; color: white; }
         .table-hover tbody tr:hover { background-color: #f1f5f9; }
@@ -23,15 +21,8 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-custom">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand" href="/panel">CERTUS <span style="font-weight: 300; font-size: 0.8em; opacity: 0.7;">| EduControl</span></a>
-            <div class="d-flex">
-                <a href="/panel" class="btn btn-outline-light btn-sm me-2" style="border-radius: 8px;">Volver al Panel</a>
-                <a href="/logout" class="btn btn-danger btn-sm" style="border-radius: 8px;">Cerrar Sesión</a>
-            </div>
-        </div>
-    </nav>
+    <!-- Fragmento de navegación -->
+   	<div th:replace="fragments/navbar :: navbar(mostrarVolver=true)"></div>
 
     <div class="container mt-5">
         <!-- Alertas de éxito o error -->
@@ -43,9 +34,9 @@
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 style="color: #0a1930; font-weight: 700;">Control de Asistencia</h3>
+            <h3 style="color: #0a1930; font-weight: 700;" th:text="#{asistencias.titulo}">Control de Asistencia</h3>
             <button class="btn btn-action px-4 py-2" data-bs-toggle="modal" data-bs-target="#modalAsistencia">
-                <i class="bi bi-calendar-plus me-2"></i> Registrar Asistencia
+                <i class="bi bi-calendar-plus me-2"></i> <span th:text="#{asistencias.nuevo}">Registrar Asistencia</span>
             </button>
         </div>
 
@@ -53,28 +44,24 @@
             <table class="table table-hover align-middle">
                 <thead>
                     <tr>
-                        
-                        <th>Alumno</th>
-                        <th>Curso</th>
-                        <th>Fecha</th>
-                        <th>Estado</th>
-                        <!-- Columna vacía para los puntitos, sin el título "Acciones" -->
-                        <th></th> 
+                        <th th:text="#{asistencias.alumno}">Alumno</th>
+                        <th th:text="#{asistencias.curso}">Curso</th>
+                        <th th:text="#{asistencias.fecha}">Fecha</th>
+                        <th th:text="#{asistencias.estado}">Estado</th>
+                        <th class="text-end pe-4"></th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:each="asistencia : ${asistencias}">
-                       
                         <td th:text="${asistencia.alumno.nombres + ' ' + asistencia.alumno.apellidos}">Juan Perez</td>
                         <td th:text="${asistencia.curso.nombre}">Matemática</td>
                         <td th:text="${asistencia.fecha}">2026-11-30</td>
                         <td>
-                            <span th:if="${asistencia.estado == 'PRESENTE'}" class="badge badge-presente">PRESENTE</span>
-                            <span th:if="${asistencia.estado == 'TARDANZA'}" class="badge badge-tardanza">TARDANZA</span>
-                            <span th:if="${asistencia.estado == 'FALTA'}" class="badge badge-falta">FALTA</span>
+                            <span th:if="${asistencia.estado == 'PRESENTE'}" class="badge badge-presente" th:text="#{asistencias.presente}">PRESENTE</span>
+                            <span th:if="${asistencia.estado == 'TARDANZA'}" class="badge badge-tardanza" th:text="#{asistencias.tardanza}">TARDANZA</span>
+                            <span th:if="${asistencia.estado == 'FALTA'}" class="badge badge-falta" th:text="#{asistencias.falta}">FALTA</span>
                         </td>
                         <td class="text-end pe-4">
-                            <!-- MENÚ DE TRES PUNTITOS -->
                             <div class="dropdown">
                                 <button class="btn btn-dots" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                                     <i class="bi bi-three-dots-vertical"></i>
@@ -83,14 +70,14 @@
                                     <li>
                                         <button class="dropdown-item" data-bs-toggle="modal" 
                                                 th:attr="data-bs-target='#modalEditarAsistencia'+${asistencia.id}">
-                                            <i class="bi bi-pencil-square text-warning me-2"></i> Editar
+                                            <i class="bi bi-pencil-square text-warning me-2"></i> <span th:text="#{asistencias.editar}">Editar</span>
                                         </button>
                                     </li>
                                     <li>
                                         <a class="dropdown-item text-danger" 
                                            th:href="@{/asistencias/eliminar/{id}(id=${asistencia.id})}" 
                                            onclick="return confirm('¿Estás seguro de eliminar esta asistencia?')">
-                                            <i class="bi bi-trash me-2"></i> Eliminar
+                                            <i class="bi bi-trash me-2"></i> <span th:text="#{asistencias.eliminar}">Eliminar</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -107,41 +94,41 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header" style="background-color: #0a1930; color: white;">
-                    <h5 class="modal-title">Registrar Asistencia</h5>
+                    <h5 class="modal-title" th:text="#{asistencias.nuevo}">Registrar Asistencia</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <form th:action="@{/asistencias/guardar}" method="post">
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">Alumno</label>
+                            <label class="form-label" th:text="#{asistencias.alumno}">Alumno</label>
                             <select class="form-select" name="alumnoId" required>
-                                <option value="">Seleccione un alumno...</option>
+                                <option value="">...</option>
                                 <option th:each="alumno : ${alumnos}" th:value="${alumno.id}" th:text="${alumno.nombres + ' ' + alumno.apellidos}"></option>
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Curso</label>
+                            <label class="form-label" th:text="#{asistencias.curso}">Curso</label>
                             <select class="form-select" name="cursoId" required>
-                                <option value="">Seleccione un curso...</option>
+                                <option value="">...</option>
                                 <option th:each="curso : ${cursos}" th:value="${curso.id}" th:text="${curso.nombre}"></option>
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Fecha</label>
+                            <label class="form-label" th:text="#{asistencias.fecha}">Fecha</label>
                             <input type="date" class="form-control" name="fecha" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Estado</label>
+                            <label class="form-label" th:text="#{asistencias.estado}">Estado</label>
                             <select class="form-select" name="estado" required>
-                                <option value="PRESENTE">Presente</option>
-                                <option value="TARDANZA">Tardanza</option>
-                                <option value="FALTA">Falta</option>
+                                <option value="PRESENTE" th:text="#{asistencias.presente}">Presente</option>
+                                <option value="TARDANZA" th:text="#{asistencias.tardanza}">Tardanza</option>
+                                <option value="FALTA" th:text="#{asistencias.falta}">Falta</option>
                             </select>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-action">Guardar Asistencia</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{asistencias.cancelar}">Cancelar</button>
+                        <button type="submit" class="btn btn-action" th:text="#{asistencias.guardar}">Guardar Asistencia</button>
                     </div>
                 </form>
             </div>
@@ -153,14 +140,14 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header" style="background-color: #ffc107; color: black;">
-                    <h5 class="modal-title">Editar Asistencia</h5>
+                    <h5 class="modal-title" th:text="#{asistencias.editar}">Editar Asistencia</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <form th:action="@{/asistencias/editar}" method="post">
                     <div class="modal-body">
                         <input type="hidden" name="id" th:value="${asistencia.id}">
                         <div class="mb-3">
-                            <label class="form-label">Alumno</label>
+                            <label class="form-label" th:text="#{asistencias.alumno}">Alumno</label>
                             <select class="form-select" name="alumnoId" required>
                                 <option th:each="alumno : ${alumnos}" th:value="${alumno.id}" 
                                         th:text="${alumno.nombres + ' ' + alumno.apellidos}"
@@ -168,7 +155,7 @@
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Curso</label>
+                            <label class="form-label" th:text="#{asistencias.curso}">Curso</label>
                             <select class="form-select" name="cursoId" required>
                                 <option th:each="curso : ${cursos}" th:value="${curso.id}" 
                                         th:text="${curso.nombre}"
@@ -176,21 +163,21 @@
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Fecha</label>
+                            <label class="form-label" th:text="#{asistencias.fecha}">Fecha</label>
                             <input type="date" class="form-control" name="fecha" th:value="${asistencia.fecha}" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Estado</label>
+                            <label class="form-label" th:text="#{asistencias.estado}">Estado</label>
                             <select class="form-select" name="estado" required>
-                                <option value="PRESENTE" th:selected="${asistencia.estado == 'PRESENTE'}">Presente</option>
-                                <option value="TARDANZA" th:selected="${asistencia.estado == 'TARDANZA'}">Tardanza</option>
-                                <option value="FALTA" th:selected="${asistencia.estado == 'FALTA'}">Falta</option>
+                                <option value="PRESENTE" th:selected="${asistencia.estado == 'PRESENTE'}" th:text="#{asistencias.presente}">Presente</option>
+                                <option value="TARDANZA" th:selected="${asistencia.estado == 'TARDANZA'}" th:text="#{asistencias.tardanza}">Tardanza</option>
+                                <option value="FALTA" th:selected="${asistencia.estado == 'FALTA'}" th:text="#{asistencias.falta}">Falta</option>
                             </select>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-action">Guardar Cambios</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{asistencias.cancelar}">Cancelar</button>
+                        <button type="submit" class="btn btn-action" th:text="#{asistencias.guardar}">Guardar Cambios</button>
                     </div>
                 </form>
             </div>

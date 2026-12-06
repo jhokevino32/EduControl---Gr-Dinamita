@@ -2,14 +2,12 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>EduControl - Cursos</title>
+    <title th:text="#{cursos.titulo}">EduControl - Cursos</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <style>
         body { background-color: #f4f7f6; font-family: 'Montserrat', sans-serif; }
-        .navbar-custom { background-color: #0a1930; padding: 15px 0; }
-        .navbar-brand { font-weight: 800; color: white !important; }
         .table-container { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
         .table thead { background-color: #0a1930; color: white; }
         .table-hover tbody tr:hover { background-color: #f1f5f9; }
@@ -20,15 +18,8 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-custom">
-        <div class="container-fluid px-4">
-            <a class="navbar-brand" href="/panel">CERTUS <span style="font-weight: 300; font-size: 0.8em; opacity: 0.7;">| EduControl</span></a>
-            <div class="d-flex">
-                <a href="/panel" class="btn btn-outline-light btn-sm me-2" style="border-radius: 8px;">Volver al Panel</a>
-                <a href="/logout" class="btn btn-danger btn-sm" style="border-radius: 8px;">Cerrar Sesión</a>
-            </div>
-        </div>
-    </nav>
+    <!-- Fragmento de navegación -->
+    	<div th:replace="fragments/navbar :: navbar(mostrarVolver=true)"></div>
 
     <div class="container mt-5">
         <!-- Alertas de éxito o error -->
@@ -40,9 +31,9 @@
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 style="color: #0a1930; font-weight: 700;">Lista de Cursos</h3>
+            <h3 style="color: #0a1930; font-weight: 700;" th:text="#{cursos.titulo}">Lista de Cursos</h3>
             <button class="btn btn-action px-4 py-2" data-bs-toggle="modal" data-bs-target="#modalCurso">
-                <i class="bi bi-journal-plus me-2"></i> Nuevo Curso
+                <i class="bi bi-journal-plus me-2"></i> <span th:text="#{cursos.nuevo}">Nuevo Curso</span>
             </button>
         </div>
 
@@ -50,15 +41,13 @@
             <table class="table table-hover align-middle">
                 <thead>
                     <tr>
-                        <!-- Columna ID eliminada -->
-                        <th>Nombre del Curso</th>
-                        <th>Descripción</th>
-                        <th class="text-end pe-4">Acciones</th>
+                        <th th:text="#{cursos.nombre}">Nombre del Curso</th>
+                        <th th:text="#{cursos.descripcion}">Descripción</th>
+                        <th class="text-end pe-4" th:text="#{cursos.acciones}">Acciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:each="curso : ${cursos}">
-                        <!-- Dato ID eliminado -->
                         <td th:text="${curso.nombre}">Matemática</td>
                         <td th:text="${curso.descripcion}">Curso de matemática básica</td>
                         <td class="text-end pe-4">
@@ -70,14 +59,14 @@
                                     <li>
                                         <button class="dropdown-item" data-bs-toggle="modal" 
                                                 th:attr="data-bs-target='#modalEditarCurso'+${curso.id}">
-                                            <i class="bi bi-pencil-square text-warning me-2"></i> Editar
+                                            <i class="bi bi-pencil-square text-warning me-2"></i> <span th:text="#{cursos.editar}">Editar</span>
                                         </button>
                                     </li>
                                     <li>
                                         <a class="dropdown-item text-danger" 
                                            th:href="@{/cursos/eliminar/{id}(id=${curso.id})}" 
                                            onclick="return confirm('¿Estás seguro de eliminar este curso?')">
-                                            <i class="bi bi-trash me-2"></i> Eliminar
+                                            <i class="bi bi-trash me-2"></i> <span th:text="#{cursos.eliminar}">Eliminar</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -89,28 +78,28 @@
         </div>
     </div>
 
-    <!-- MODAL PARA REGISTRAR CURSO (CORREGIDO) -->
+    <!-- MODAL PARA REGISTRAR CURSO -->
     <div class="modal fade" id="modalCurso" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header" style="background-color: #0a1930; color: white;">
-                    <h5 class="modal-title">Registrar Nuevo Curso</h5>
+                    <h5 class="modal-title" th:text="#{cursos.nuevo}">Registrar Nuevo Curso</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <form th:action="@{/cursos/guardar}" method="post">
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">Nombre del Curso</label>
+                            <label class="form-label" th:text="#{cursos.nombre}">Nombre del Curso</label>
                             <input type="text" class="form-control" name="nombre" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Descripción</label>
+                            <label class="form-label" th:text="#{cursos.descripcion}">Descripción</label>
                             <textarea class="form-control" name="descripcion" rows="3"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-action">Guardar Curso</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{cursos.cancelar}">Cancelar</button>
+                        <button type="submit" class="btn btn-action" th:text="#{cursos.guardar}">Guardar Curso</button>
                     </div>
                 </form>
             </div>
@@ -122,24 +111,24 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header" style="background-color: #ffc107; color: black;">
-                    <h5 class="modal-title">Editar Curso</h5>
+                    <h5 class="modal-title" th:text="#{cursos.editar}">Editar Curso</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <form th:action="@{/cursos/editar}" method="post">
                     <div class="modal-body">
                         <input type="hidden" name="id" th:value="${curso.id}">
                         <div class="mb-3">
-                            <label class="form-label">Nombre del Curso</label>
+                            <label class="form-label" th:text="#{cursos.nombre}">Nombre del Curso</label>
                             <input type="text" class="form-control" name="nombre" th:value="${curso.nombre}" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Descripción</label>
+                            <label class="form-label" th:text="#{cursos.descripcion}">Descripción</label>
                             <textarea class="form-control" name="descripcion" rows="3" th:text="${curso.descripcion}"></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn btn-action">Guardar Cambios</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{cursos.cancelar}">Cancelar</button>
+                        <button type="submit" class="btn btn-action" th:text="#{cursos.guardar}">Guardar Cambios</button>
                     </div>
                 </form>
             </div>

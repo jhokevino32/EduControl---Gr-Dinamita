@@ -21,44 +21,44 @@
 	</properties>
 	
 	<dependencies>
-		<!-- 1. Para hacer aplicaciones web y API REST -->
+		<!-- 1. Web (API REST y Thymeleaf) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
 
-		<!-- 2. Para conectar a base de datos (JPA/Hibernate) -->
+		<!-- 2. Base de datos (JPA/Hibernate) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
 
-		<!-- 3. Conector para MySQL (Reemplaza al H2) -->
+		<!-- 3. Conector MySQL -->
 		<dependency>
 			<groupId>com.mysql</groupId>
 			<artifactId>mysql-connector-j</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- 4. Motor de plantillas para las vistas HTML (Frontend) -->
+		<!-- 4. Motor de plantillas Thymeleaf (Frontend) -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-thymeleaf</artifactId>
 		</dependency>
 
-		<!-- 5. Para manejar la seguridad y el Login -->
+		<!-- 5. Seguridad y Login -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
 		
-		<!-- 6. Para integrar Thymeleaf con Spring Security (mostrar/ocultar botones según el rol) -->
+		<!-- 6. Extensión de Thymeleaf para seguridad (para usar sec:authorize y el nombre de usuario) -->
 		<dependency>
 			<groupId>org.thymeleaf.extras</groupId>
 			<artifactId>thymeleaf-extras-springsecurity6</artifactId>
 		</dependency>
 
-		<!-- 7. Para pruebas -->
+		<!-- 7. Pruebas -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>

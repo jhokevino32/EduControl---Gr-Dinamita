@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+    <!-- FRAGMENTO DE LA BARRA DE NAVEGACIÓN -->
+    <!-- Recibe un parámetro booleano 'mostrarVolver' -->
+    <nav th:fragment="navbar(mostrarVolver)" class="navbar navbar-expand-lg" style="background-color: #0a1930; padding: 15px 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <div class="container-fluid px-5">
+            <a class="navbar-brand" href="/panel" style="font-weight: 800; color: white !important;">
+                <i class="bi bi-shield-check me-2"></i> CERTUS <span style="font-weight: 300; font-size: 0.8em; opacity: 0.7;">| EduControl</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                
+                <!-- Botón Volver al Panel (Solo se muestra si mostrarVolver es true) -->
+                <a th:if="${mostrarVolver}" href="/panel" class="btn btn-outline-light btn-sm me-3" style="border-radius: 8px;">
+                    <i class="bi bi-arrow-left"></i> <span th:text="#{panel.volver}">Volver al Panel</span>
+                </a>
+
+                <!-- BIENVENIDA Y CERRAR SESIÓN -->
+                <span style="color: #e2e8f0; font-size: 0.9rem; margin-right: 20px;">
+                    <i class="bi bi-person-circle me-1"></i> 
+                    <span th:text="#{panel.bienvenido}">Bienvenido</span>, <strong sec:authentication="name"></strong>
+                </span>
+                
+                <a href="/logout" class="btn btn-danger btn-sm px-3" style="border-radius: 8px;">
+                    <i class="bi bi-box-arrow-right"></i> <span th:text="#{panel.cerrar_sesion}">Cerrar Sesión</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+</body>
+</html>
